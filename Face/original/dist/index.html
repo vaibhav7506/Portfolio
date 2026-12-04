@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0A0D12" />
+    <meta
+      name="description"
+      content="An interactive portrait assembled from thousands of living particles."
+    />
+    <link rel="icon" href="data:," />
+    <title>Vaibhav — Living portrait</title>
+    <link rel="stylesheet" href="flow.css?v=11" />
+  </head>
+  <body>
+    <main>
+      <canvas
+        id="scene"
+        tabindex="0"
+        aria-label="Interactive particle portrait of Vaibhav. Click or Space for a limited scatter. Scroll, swipe vertically, or use arrow keys to change form. Escape restores the portrait."
+      ></canvas>
+
+      <header>
+        <a class="brand" href="./">
+          VAIBHAV<span> / LIVING MATTER / 002</span>
+        </a>
+        <div class="live">
+          <i></i> INTERACTIVE PORTRAIT
+        </div>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">FORM / MOTION / IDENTITY</p>
+        <h1>Made of<br /><em>motion.</em></h1>
+        <p class="description">
+          Leave a little turbulence.<br />
+          Watch it find itself again.
+        </p>
+      </section>
+
+      <div class="status" id="status" role="status">ASSEMBLING PORTRAIT</div>
+
+      <div class="stage">
+        <div class="ring ring-one" aria-hidden="true"></div>
+        <div class="ring ring-two" aria-hidden="true"></div>
+        <div class="ring ring-three" aria-hidden="true"></div>
+        <div class="stage-label">
+          <span id="form-label" role="status" aria-live="polite" aria-atomic="true">
+            01 / 08 — PORTRAIT
+          </span>
+          <small>SCROLL OR SWIPE TO CHANGE FORM</small>
+        </div>
+      </div>
+
+      <aside class="side-label">A PORTRAIT IN CONSTANT MOTION</aside>
+
+      <footer>
+        <div class="hint">
+          <span class="cross">+</span>
+          <span>
+            SWEEP TO SET IN MOTION<br />
+            <small>DRAG TO TILT · CLICK IMAGE TO SCATTER</small>
+          </span>
+        </div>
+
+        <div class="utilities">
+          <button id="pause" aria-pressed="false">Pause</button>
+          <button id="palette" aria-pressed="true">
+            COLOR <span>ON</span>
+          </button>
+        </div>
+      </footer>
+
+      <div class="note">
+        PHOTO-BASED DEPTH PORTRAIT <span>·</span> LIVING PARTICLES
+      </div>
+    </main>
+
+    <script type="module" src="flow.js?v=11"></script>
+  </body>
+</html>

@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "next/link";
 
 export default function NotFound() {
   return (
@@ -11,7 +11,8 @@ export default function NotFound() {
           NODE NOT FOUND
         </h1>
         <p className="text-sm text-text-2 leading-relaxed font-sans">
-          The node you&apos;re looking for doesn&apos;t exist in this network. It may have been decommissioned or moved to a different cluster.
+          The node you&apos;re looking for doesn&apos;t exist in this network.
+          It may have been decommissioned or moved to a different cluster.
         </p>
         <div className="pt-4">
           <Link
@@ -23,5 +24,5 @@ export default function NotFound() {
         </div>
       </div>
     </div>
-  )
+  );
 }

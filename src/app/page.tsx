@@ -1,12 +1,12 @@
-import { PortraitHero } from "@/components/hero/PortraitHero"
-import { ProjectsSection } from "@/components/sections/ProjectsSection"
-import { TechStackSection } from "@/components/sections/TechStackSection"
-import { PositioningSection } from "@/components/sections/PositioningSection"
-import { EngineeringDashboard } from "@/components/sections/EngineeringDashboard"
-import { AboutSection } from "@/components/sections/AboutSection"
-import { ContactSection } from "@/components/sections/ContactSection"
-import { EasterEggTerminal } from "@/components/ui/EasterEggTerminal"
-import { RecruiterNudge } from "@/components/ui/RecruiterNudge"
+import { PortraitHero } from "@/components/hero/PortraitHero";
+import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { TechStackSection } from "@/components/sections/TechStackSection";
+import { PositioningSection } from "@/components/sections/PositioningSection";
+import { EngineeringDashboard } from "@/components/sections/EngineeringDashboard";
+import { AboutSection } from "@/components/sections/AboutSection";
+import { ContactSection } from "@/components/sections/ContactSection";
+import { EasterEggTerminal } from "@/components/ui/EasterEggTerminal";
+import { RecruiterNudge } from "@/components/ui/RecruiterNudge";
 
 export default function Home() {
   return (
@@ -21,5 +21,5 @@ export default function Home() {
       <RecruiterNudge />
       <EasterEggTerminal />
     </div>
-  )
+  );
 }

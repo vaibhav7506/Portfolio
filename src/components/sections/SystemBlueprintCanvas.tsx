@@ -1,19 +1,19 @@
-"use client"
+"use client";
 
-import React, { useRef, useState, useMemo } from "react"
-import { Canvas, useFrame } from "@react-three/fiber"
-import { OrbitControls, Html } from "@react-three/drei"
-import * as THREE from "three"
-import { ScenarioType } from "./SystemBlueprint"
+import React, { useRef, useState, useMemo } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
+import { OrbitControls, Html } from "@react-three/drei";
+import * as THREE from "three";
+import { ScenarioType } from "./SystemBlueprint";
 
 interface NodeData {
-  id: string
-  name: string
-  role: string
-  tech: string
-  decision: string
-  pos: [number, number, number]
-  color: string
+  id: string;
+  name: string;
+  role: string;
+  tech: string;
+  decision: string;
+  pos: [number, number, number];
+  color: string;
 }
 
 const BLUEPRINT_NODES: NodeData[] = [
@@ -22,7 +22,8 @@ const BLUEPRINT_NODES: NodeData[] = [
     name: "BROWSER",
     role: "Illustrative browser interface for viewing run activity.",
     tech: "Next.js, SSE / WebSockets",
-    decision: "Renders dashboard. Connects via edge-optimized serverless streams for live node tracking.",
+    decision:
+      "Renders dashboard. Connects via edge-optimized serverless streams for live node tracking.",
     pos: [-2, 2, 2],
     color: "#4DA3FF",
   },
@@ -31,7 +32,8 @@ const BLUEPRINT_NODES: NodeData[] = [
     name: "CF PAGES",
     role: "Conceptual CDN hosting layer for static assets.",
     tech: "Cloudflare Pages CDN",
-    decision: "Illustrates CDN delivery of static assets. Cache behavior and startup performance depend on the deployed application and are not measured by this diagram.",
+    decision:
+      "Illustrates CDN delivery of static assets. Cache behavior and startup performance depend on the deployed application and are not measured by this diagram.",
     pos: [2, 2, 2],
     color: "#4DA3FF",
   },
@@ -40,7 +42,8 @@ const BLUEPRINT_NODES: NodeData[] = [
     name: "WORKERS GATEWAY",
     role: "Serverless routing gate, Auth verification, and rate limiting.",
     tech: "Cloudflare Workers, Hono.js",
-    decision: "Illustrates request authentication and rate limiting. Actual authentication methods and limits vary by project.",
+    decision:
+      "Illustrates request authentication and rate limiting. Actual authentication methods and limits vary by project.",
     pos: [0, 1.2, 1],
     color: "#4DA3FF",
   },
@@ -49,7 +52,8 @@ const BLUEPRINT_NODES: NodeData[] = [
     name: "PLANNER",
     role: "Conceptual planning stage for breaking down a goal.",
     tech: "TypeScript, Claude 3.5 Sonnet",
-    decision: "Splits goals into dependency DAGs and checks for recursive loops using JSON Schema gates.",
+    decision:
+      "Splits goals into dependency DAGs and checks for recursive loops using JSON Schema gates.",
     pos: [-1.2, 0.2, 0],
     color: "#4DA3FF",
   },
@@ -58,7 +62,8 @@ const BLUEPRINT_NODES: NodeData[] = [
     name: "ROUTER",
     role: "Conceptual routing stage for selecting a capability.",
     tech: "Workers, Embeddings Similarity",
-    decision: "Computes similarity vector score between agents and subtasks, routing to highest specialist.",
+    decision:
+      "Computes similarity vector score between agents and subtasks, routing to highest specialist.",
     pos: [1.2, 0.2, 0],
     color: "#4DA3FF",
   },
@@ -67,7 +72,8 @@ const BLUEPRINT_NODES: NodeData[] = [
     name: "RESEARCH AGENT",
     role: "Fetches context from external web resources.",
     tech: "Groq, Gemini, Claude APIs",
-    decision: "Runs sequential provider fallback: if Groq times out, routes to Gemini, then Claude.",
+    decision:
+      "Runs sequential provider fallback: if Groq times out, routes to Gemini, then Claude.",
     pos: [-2, -0.8, -1],
     color: "#F59E0B",
   },
@@ -76,7 +82,8 @@ const BLUEPRINT_NODES: NodeData[] = [
     name: "EXECUTOR AGENT",
     role: "Processes context data and generates response templates.",
     tech: "Claude 3.5, OpenAI API",
-    decision: "Assembles prompt templates and context snippets inside secure serverless executor isolate.",
+    decision:
+      "Assembles prompt templates and context snippets inside secure serverless executor isolate.",
     pos: [0, -0.8, -1],
     color: "#F59E0B",
   },
@@ -85,7 +92,8 @@ const BLUEPRINT_NODES: NodeData[] = [
     name: "EVALUATOR",
     role: "Illustrative quality gateway checking criteria scores.",
     tech: "Workers AI, Durable Objects",
-    decision: "Scores outputs on 4 criteria. Rejects runs below 7.5 threshold, sending back to Planner.",
+    decision:
+      "Scores outputs on weighted criteria. Dual-layer anomaly engine calculates sliding-window Shannon entropy and embedding cosine distance to abort degenerate mode-collapse loops before retry.",
     pos: [2, -0.8, -1],
     color: "#22C55E",
   },
@@ -94,7 +102,8 @@ const BLUEPRINT_NODES: NodeData[] = [
     name: "DURABLE OBJECTS",
     role: "State lock, alarm checks, and transaction coordination.",
     tech: "CF Durable Objects",
-    decision: "Illustrates persisted execution state and alarm scheduling. The application still needs retry and recovery handling; no exactly-once execution is claimed.",
+    decision:
+      "Illustrates persisted execution state and alarm scheduling. The application still needs retry and recovery handling; no exactly-once execution is claimed.",
     pos: [-1, -1.8, -2],
     color: "#EF4444",
   },
@@ -103,11 +112,12 @@ const BLUEPRINT_NODES: NodeData[] = [
     name: "D1 DB / KV CACHE",
     role: "Persistent execution logs and temporary token caches.",
     tech: "Cloudflare D1, Workers KV",
-    decision: "D1 relational store logs run metrics, KV stores token counts and fallbacks with 24h TTL.",
+    decision:
+      "D1 relational store logs run metrics, KV stores token counts and fallbacks with 24h TTL.",
     pos: [1, -1.8, -2],
     color: "#EF4444",
   },
-]
+];
 
 const CONNECTIONS = [
   { from: "browser", to: "gateway" },
@@ -122,31 +132,33 @@ const CONNECTIONS = [
   { from: "evaluator", to: "durable_objects" },
   { from: "durable_objects", to: "d1_kv" },
   { from: "evaluator", to: "planner" },
-]
+];
 
 interface SceneNodeProps {
-  node: NodeData
-  onHover: (node: NodeData | null) => void
-  scenario: ScenarioType
+  node: NodeData;
+  onHover: (node: NodeData | null) => void;
+  scenario: ScenarioType;
 }
 
 function SceneNode({ node, onHover, scenario }: SceneNodeProps) {
-  const [hovered, setHovered] = useState(false)
-  const meshRef = useRef<THREE.Mesh>(null)
+  const [hovered, setHovered] = useState(false);
+  const meshRef = useRef<THREE.Mesh>(null);
 
   useFrame((state) => {
     if (meshRef.current) {
-      meshRef.current.position.y = node.pos[1] + Math.sin(state.clock.getElapsedTime() * 1.5 + node.pos[0]) * 0.05
+      meshRef.current.position.y =
+        node.pos[1] +
+        Math.sin(state.clock.getElapsedTime() * 1.5 + node.pos[0]) * 0.05;
     }
-  })
+  });
 
-  let nodeColor = node.color
+  let nodeColor = node.color;
   if (scenario === "FAILURE" && node.id === "research") {
-    nodeColor = "#EF4444"
+    nodeColor = "#EF4444";
   } else if (scenario === "BUDGET" && node.id === "gateway") {
-    nodeColor = "#F59E0B"
+    nodeColor = "#F59E0B";
   } else if (scenario === "QUALITY" && node.id === "evaluator") {
-    nodeColor = "#EF4444"
+    nodeColor = "#EF4444";
   }
 
   return (
@@ -154,13 +166,13 @@ function SceneNode({ node, onHover, scenario }: SceneNodeProps) {
       ref={meshRef}
       position={node.pos}
       onPointerOver={(e) => {
-        e.stopPropagation()
-        setHovered(true)
-        onHover(node)
+        e.stopPropagation();
+        setHovered(true);
+        onHover(node);
       }}
       onPointerOut={() => {
-        setHovered(false)
-        onHover(null)
+        setHovered(false);
+        onHover(null);
       }}
       scale={hovered ? 1.2 : 1.0}
     >
@@ -171,33 +183,46 @@ function SceneNode({ node, onHover, scenario }: SceneNodeProps) {
         emissiveIntensity={hovered ? 0.8 : 0.25}
         roughness={0.2}
       />
-      <Html distanceFactor={6} position={[0, 0.35, 0]} center pointerEvents="none">
+      <Html
+        distanceFactor={6}
+        position={[0, 0.35, 0]}
+        center
+        pointerEvents="none"
+      >
         <div className="px-2 py-0.5 bg-[#0F1318]/90 border border-border text-[8px] font-mono font-bold tracking-wider rounded select-none text-text text-center whitespace-nowrap shadow-md">
           {node.name}
         </div>
       </Html>
     </mesh>
-  )
+  );
 }
 
 interface ConnectionLineProps {
-  fromNode: NodeData
-  toNode: NodeData
-  scenario: ScenarioType
+  fromNode: NodeData;
+  toNode: NodeData;
+  scenario: ScenarioType;
 }
 
 // REPLACE with:
 function ConnectionLine({ fromNode, toNode, scenario }: ConnectionLineProps) {
-  const packetRef = useRef<THREE.Mesh>(null)  // lineRef removed — was never used
+  const packetRef = useRef<THREE.Mesh>(null); // lineRef removed — was never used
 
   // Determine path color based on scenario
-  let pathColor = "#4DA3FF"
-  if (scenario === "FAILURE" && fromNode.id === "router" && toNode.id === "research") {
-    pathColor = "#EF4444"
+  let pathColor = "#4DA3FF";
+  if (
+    scenario === "FAILURE" &&
+    fromNode.id === "router" &&
+    toNode.id === "research"
+  ) {
+    pathColor = "#EF4444";
   } else if (scenario === "BUDGET" && fromNode.id === "gateway") {
-    pathColor = "#F59E0B"
-  } else if (scenario === "QUALITY" && fromNode.id === "evaluator" && toNode.id === "planner") {
-    pathColor = "#EF4444"
+    pathColor = "#F59E0B";
+  } else if (
+    scenario === "QUALITY" &&
+    fromNode.id === "evaluator" &&
+    toNode.id === "planner"
+  ) {
+    pathColor = "#EF4444";
   }
 
   // Build the Three.js Line object imperatively — avoids JSX ref typing conflict
@@ -206,26 +231,27 @@ function ConnectionLine({ fromNode, toNode, scenario }: ConnectionLineProps) {
     const points = [
       new THREE.Vector3(...fromNode.pos),
       new THREE.Vector3(...toNode.pos),
-    ]
-    const geo = new THREE.BufferGeometry().setFromPoints(points)
+    ];
+    const geo = new THREE.BufferGeometry().setFromPoints(points);
     const mat = new THREE.LineBasicMaterial({
       color: pathColor,
       transparent: true,
       opacity: 0.3,
-    })
-    return new THREE.Line(geo, mat)
-  }, [fromNode.pos, toNode.pos, pathColor])
+    });
+    return new THREE.Line(geo, mat);
+  }, [fromNode.pos, toNode.pos, pathColor]);
 
   // Packet dot travels from fromNode to toNode continuously
   useFrame((state) => {
-    if (!packetRef.current) return
-    const t = (state.clock.getElapsedTime() * 0.4 + fromNode.pos[0] * 0.2) % 1.0
+    if (!packetRef.current) return;
+    const t =
+      (state.clock.getElapsedTime() * 0.4 + fromNode.pos[0] * 0.2) % 1.0;
     packetRef.current.position.lerpVectors(
       new THREE.Vector3(...fromNode.pos),
       new THREE.Vector3(...toNode.pos),
-      t
-    )
-  })
+      t,
+    );
+  });
 
   return (
     <group>
@@ -238,16 +264,19 @@ function ConnectionLine({ fromNode, toNode, scenario }: ConnectionLineProps) {
         <meshBasicMaterial color={pathColor} />
       </mesh>
     </group>
-  )
+  );
 }
 
 interface SystemBlueprintCanvasProps {
-  scenario: ScenarioType
+  scenario: ScenarioType;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  onHoverNode: (nodeData: any) => void
+  onHoverNode: (nodeData: any) => void;
 }
 
-export function SystemBlueprintCanvas({ scenario, onHoverNode }: SystemBlueprintCanvasProps) {
+export function SystemBlueprintCanvas({
+  scenario,
+  onHoverNode,
+}: SystemBlueprintCanvasProps) {
   const handleHoverNode = (node: NodeData | null) => {
     if (node) {
       onHoverNode({
@@ -255,11 +284,11 @@ export function SystemBlueprintCanvas({ scenario, onHoverNode }: SystemBlueprint
         role: node.role,
         tech: node.tech,
         decision: node.decision,
-      })
+      });
     } else {
-      onHoverNode(null)
+      onHoverNode(null);
     }
-  }
+  };
 
   return (
     <Canvas
@@ -280,9 +309,9 @@ export function SystemBlueprintCanvas({ scenario, onHoverNode }: SystemBlueprint
       ))}
 
       {CONNECTIONS.map((conn, idx) => {
-        const fromNode = BLUEPRINT_NODES.find((n) => n.id === conn.from)
-        const toNode = BLUEPRINT_NODES.find((n) => n.id === conn.to)
-        if (!fromNode || !toNode) return null
+        const fromNode = BLUEPRINT_NODES.find((n) => n.id === conn.from);
+        const toNode = BLUEPRINT_NODES.find((n) => n.id === conn.to);
+        if (!fromNode || !toNode) return null;
         return (
           <ConnectionLine
             key={idx}
@@ -290,7 +319,7 @@ export function SystemBlueprintCanvas({ scenario, onHoverNode }: SystemBlueprint
             toNode={toNode}
             scenario={scenario}
           />
-        )
+        );
       })}
 
       <OrbitControls
@@ -301,5 +330,5 @@ export function SystemBlueprintCanvas({ scenario, onHoverNode }: SystemBlueprint
         maxDistance={10}
       />
     </Canvas>
-  )
+  );
 }

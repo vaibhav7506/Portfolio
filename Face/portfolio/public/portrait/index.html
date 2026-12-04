@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Vaibhav Sharma — Portrait</title>
+    <link rel="stylesheet" href="scene.css" />
+  </head>
+  <body>
+    <main>
+      <img
+        class="fallback"
+        src="/images/vaibhav.jpg"
+        alt="Vaibhav Sharma"
+      />
+      <canvas
+        aria-label="Particle portrait. Use left and right arrows to turn. Press Space to disperse and reform."
+        tabindex="0"
+      ></canvas>
+
+      <div class="stage-ring"></div>
+      <div class="stage-ring inner"></div>
+      <div class="scene-note" role="status">ASSEMBLING PORTRAIT</div>
+
+      <div class="controls" role="group" aria-label="Portrait scene controls">
+        <button data-mode="0" aria-pressed="true">Portrait</button>
+        <button data-mode="1" aria-pressed="false">Orbit</button>
+        <button data-mode="2" aria-pressed="false">Sphere</button>
+        <button id="reform" aria-label="Disperse and reform portrait">
+          Reform ↻
+        </button>
+        <button
+          id="pause"
+          aria-pressed="false"
+          aria-label="Pause portrait animation"
+        >
+          Pause Ⅱ
+        </button>
+      </div>
+    </main>
+
+    <script src="scene.js"></script>
+  </body>
+</html>

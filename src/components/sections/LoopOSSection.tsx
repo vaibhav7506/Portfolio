@@ -1,13 +1,13 @@
-"use client"
+"use client";
 
-import React, { useEffect, useState, useRef } from "react"
+import React, { useEffect, useState, useRef } from "react";
 
 interface Step {
-  id: number
-  title: string
-  subtitle: string
-  description: string
-  impact: string
+  id: number;
+  title: string;
+  subtitle: string;
+  description: string;
+  impact: string;
 }
 
 const STEPS: Step[] = [
@@ -15,35 +15,43 @@ const STEPS: Step[] = [
     id: 1,
     title: "1. Define the task and rubric",
     subtitle: "Loop Configuration",
-    description: "A loop starts with a task, evaluation criteria, weights, a target score, and execution limits. These settings establish what the generator is trying to produce and how the output will be evaluated.",
-    impact: "Scope: The rubric expresses quality priorities; it does not establish a measured token-saving percentage.",
+    description:
+      "A loop starts with a task, evaluation criteria, weights, a target score, and execution limits. These settings establish what the generator is trying to produce and how the output will be evaluated.",
+    impact:
+      "Scope: The rubric expresses quality priorities; it does not establish a measured token-saving percentage.",
   },
   {
     id: 2,
     title: "2. Generate a candidate",
     subtitle: "Generator",
-    description: "The configured generator produces a candidate output for the task. Iteration records capture the output and usage context so the next evaluation can be inspected.",
-    impact: "Scope: This diagram illustrates the flow. It does not demonstrate embedding-based specialist routing or an optimal model-selection benchmark.",
+    description:
+      "The configured generator produces a candidate output for the task. Iteration records capture the output and usage context so the next evaluation can be inspected.",
+    impact:
+      "Scope: This diagram illustrates the flow. It does not demonstrate embedding-based specialist routing or an optimal model-selection benchmark.",
   },
   {
     id: 3,
     title: "3. Quality Gate Evaluation",
     subtitle: "Weighted Scoring",
-    description: "The evaluator scores the candidate against the configured criteria and combines them with their weights. The run compares the resulting score with its configured threshold.",
-    impact: "Scope: A passing evaluator score reflects the chosen rubric; it is not a guarantee that an output is correct or hallucination-free.",
+    description:
+      "The evaluator scores the candidate against the configured criteria and combines them with their weights. The run compares the resulting score with its configured threshold.",
+    impact:
+      "Scope: A passing evaluator score reflects the chosen rubric; it is not a guarantee that an output is correct or hallucination-free.",
   },
   {
     id: 4,
     title: "4. Record the outcome and continue or stop",
     subtitle: "Durable Object Alarm",
-    description: "Durable Object alarms coordinate iteration work, while run and iteration records preserve the outcome. Duplicate-output and cost-threshold checks can flag an anomaly and stop the affected run.",
-    impact: "Scope: The overview links to the executor and anomaly checks. No loss-free execution or production reliability guarantee is claimed.",
+    description:
+      "Durable Object alarms coordinate iteration work, while run and iteration records preserve the outcome. Multi-layer anomaly checks (sliding-window Shannon entropy and embedding cosine distance) catch mode collapse and runaway drift to stop failing runs before wasting budget.",
+    impact:
+      "Scope: The overview links to the executor and anomaly checks. No loss-free execution or production reliability guarantee is claimed.",
   },
-]
+];
 
 export function LoopOSSection() {
-  const [activeStep, setActiveStep] = useState(1)
-  const stepRefs = useRef<(HTMLDivElement | null)[]>([])
+  const [activeStep, setActiveStep] = useState(1);
+  const stepRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
     const observers = STEPS.map((step, idx) => {
@@ -51,32 +59,32 @@ export function LoopOSSection() {
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              setActiveStep(step.id)
+              setActiveStep(step.id);
             }
-          })
+          });
         },
         {
           root: null,
           rootMargin: "-40% 0px -40% 0px", // triggers when card is in center of viewport
-        }
-      )
+        },
+      );
 
-      const element = stepRefs.current[idx]
+      const element = stepRefs.current[idx];
       if (element) {
-        observer.observe(element)
+        observer.observe(element);
       }
 
-      return { observer, element }
-    })
+      return { observer, element };
+    });
 
     return () => {
       observers.forEach(({ observer, element }) => {
         if (element) {
-          observer.unobserve(element)
+          observer.unobserve(element);
         }
-      })
-    }
-  }, [])
+      });
+    };
+  }, []);
 
   return (
     <section className="w-full max-w-7xl mx-auto px-6 py-16 md:py-24 border-t border-border/50">
@@ -89,7 +97,9 @@ export function LoopOSSection() {
           LoopOS Scrollytelling deep-dive
         </h2>
         <p className="text-sm text-text-2 max-w-2xl font-sans leading-relaxed">
-          Scroll through an illustrated generator/evaluator workflow. This is an explanatory diagram; implementation evidence and current limitations are linked in the overview.
+          Scroll through an illustrated generator/evaluator workflow. This is an
+          explanatory diagram; implementation evidence and current limitations
+          are linked in the overview.
         </p>
       </div>
 
@@ -100,7 +110,7 @@ export function LoopOSSection() {
             <div
               key={step.id}
               ref={(el) => {
-                stepRefs.current[idx] = el
+                stepRefs.current[idx] = el;
               }}
               className={`p-8 border rounded-lg bg-surface transition-all duration-300 ${
                 activeStep === step.id
@@ -130,7 +140,9 @@ export function LoopOSSection() {
             <span className="text-text-3 font-semibold uppercase tracking-wider">
               Loop Telemetry Visualizer
             </span>
-            <span className="text-text-mono font-bold">STEP 0{activeStep} / 04</span>
+            <span className="text-text-mono font-bold">
+              STEP 0{activeStep} / 04
+            </span>
           </div>
 
           <div className="w-full h-[320px] flex items-center justify-center">
@@ -147,8 +159,8 @@ export function LoopOSSection() {
                   activeStep === 1
                     ? "stroke-accent shadow-lg"
                     : activeStep > 1
-                    ? "stroke-success"
-                    : "stroke-border"
+                      ? "stroke-success"
+                      : "stroke-border"
                 }`}
               />
               <text
@@ -173,8 +185,8 @@ export function LoopOSSection() {
                   activeStep === 2
                     ? "stroke-accent shadow-lg"
                     : activeStep > 2
-                    ? "stroke-success"
-                    : "stroke-border"
+                      ? "stroke-success"
+                      : "stroke-border"
                 }`}
               />
               <text
@@ -199,8 +211,8 @@ export function LoopOSSection() {
                   activeStep === 3
                     ? "stroke-accent shadow-lg"
                     : activeStep > 3
-                    ? "stroke-success"
-                    : "stroke-border"
+                      ? "stroke-success"
+                      : "stroke-border"
                 }`}
               />
               <text
@@ -240,7 +252,13 @@ export function LoopOSSection() {
               {/* Planner -> Router */}
               <path
                 d="M 140 60 L 260 60"
-                stroke={activeStep === 1 ? "var(--accent)" : activeStep > 1 ? "var(--success)" : "var(--border)"}
+                stroke={
+                  activeStep === 1
+                    ? "var(--accent)"
+                    : activeStep > 1
+                      ? "var(--success)"
+                      : "var(--border)"
+                }
                 strokeWidth="2"
                 fill="none"
               />
@@ -248,7 +266,13 @@ export function LoopOSSection() {
               {/* Router -> Evaluator */}
               <path
                 d="M 310 80 L 310 200"
-                stroke={activeStep === 2 ? "var(--accent)" : activeStep > 2 ? "var(--success)" : "var(--border)"}
+                stroke={
+                  activeStep === 2
+                    ? "var(--accent)"
+                    : activeStep > 2
+                      ? "var(--success)"
+                      : "var(--border)"
+                }
                 strokeWidth="2"
                 fill="none"
               />
@@ -256,7 +280,13 @@ export function LoopOSSection() {
               {/* Evaluator -> Recovery */}
               <path
                 d="M 260 220 L 140 220"
-                stroke={activeStep === 3 ? "var(--accent)" : activeStep > 3 ? "var(--success)" : "var(--border)"}
+                stroke={
+                  activeStep === 3
+                    ? "var(--accent)"
+                    : activeStep > 3
+                      ? "var(--success)"
+                      : "var(--border)"
+                }
                 strokeWidth="2"
                 fill="none"
               />
@@ -273,22 +303,38 @@ export function LoopOSSection() {
               {/* Animation Dots */}
               {activeStep === 1 && (
                 <circle r="4" fill="var(--accent)">
-                  <animateMotion dur="1s" repeatCount="indefinite" path="M 140 60 L 260 60" />
+                  <animateMotion
+                    dur="1s"
+                    repeatCount="indefinite"
+                    path="M 140 60 L 260 60"
+                  />
                 </circle>
               )}
               {activeStep === 2 && (
                 <circle r="4" fill="var(--accent)">
-                  <animateMotion dur="1s" repeatCount="indefinite" path="M 310 80 L 310 200" />
+                  <animateMotion
+                    dur="1s"
+                    repeatCount="indefinite"
+                    path="M 310 80 L 310 200"
+                  />
                 </circle>
               )}
               {activeStep === 3 && (
                 <circle r="4" fill="var(--accent)">
-                  <animateMotion dur="1s" repeatCount="indefinite" path="M 260 220 L 140 220" />
+                  <animateMotion
+                    dur="1s"
+                    repeatCount="indefinite"
+                    path="M 260 220 L 140 220"
+                  />
                 </circle>
               )}
               {activeStep === 4 && (
                 <circle r="4" fill="var(--error)">
-                  <animateMotion dur="1.2s" repeatCount="indefinite" path="M 90 200 L 90 80" />
+                  <animateMotion
+                    dur="1.2s"
+                    repeatCount="indefinite"
+                    path="M 90 200 L 90 80"
+                  />
                 </circle>
               )}
             </svg>
@@ -296,5 +342,5 @@ export function LoopOSSection() {
         </div>
       </div>
     </section>
-  )
+  );
 }

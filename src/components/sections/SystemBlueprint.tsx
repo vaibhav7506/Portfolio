@@ -1,51 +1,80 @@
-"use client"
+"use client";
 
-import dynamic from "next/dynamic"
-import { useState } from "react"
+import dynamic from "next/dynamic";
+import { useState } from "react";
 
 const SystemBlueprintCanvas = dynamic(
-  () => import("./SystemBlueprintCanvas").then((mod) => mod.SystemBlueprintCanvas),
-  { ssr: false, loading: () => (
-    <div className="w-full h-[500px] border border-border bg-surface rounded-lg flex items-center justify-center text-xs font-mono text-text-3">
-      INITIALIZING WebGL CANVAS ENGINE...
-    </div>
-  )}
-)
+  () =>
+    import("./SystemBlueprintCanvas").then((mod) => mod.SystemBlueprintCanvas),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="w-full h-[500px] border border-border bg-surface rounded-lg flex items-center justify-center text-xs font-mono text-text-3">
+        INITIALIZING WebGL CANVAS ENGINE...
+      </div>
+    ),
+  },
+);
 
-export type ScenarioType = "NORMAL" | "FAILURE" | "BUDGET" | "QUALITY"
+export type ScenarioType = "NORMAL" | "FAILURE" | "BUDGET" | "QUALITY";
 
 export function SystemBlueprint() {
-  const [activeScenario, setActiveScenario] = useState<ScenarioType>("NORMAL")
+  const [activeScenario, setActiveScenario] = useState<ScenarioType>("NORMAL");
   const [hoveredNodeInfo, setHoveredNodeInfo] = useState<{
-    name: string
-    role: string
-    tech: string
-    decision: string
-  } | null>(null)
+    name: string;
+    role: string;
+    tech: string;
+    decision: string;
+  } | null>(null);
 
   const scenarios = [
-    { id: "NORMAL", label: "Normal Run", desc: "Happy path: fast edge-cache resolution." },
-    { id: "FAILURE", label: "Provider Failure", desc: "Simulates LLM cascade fallback (Groq → Gemini → Claude)." },
-    { id: "BUDGET", label: "Budget Spike", desc: "Guardrail activates to halt task run when token threshold exceeded." },
-    { id: "QUALITY", label: "Low Quality Output", desc: "Evaluator rejects run (Score < 7.5) and triggers retry." },
-  ]
+    {
+      id: "NORMAL",
+      label: "Normal Run",
+      desc: "Happy path: fast edge-cache resolution.",
+    },
+    {
+      id: "FAILURE",
+      label: "Provider Failure",
+      desc: "Simulates LLM cascade fallback (Groq → Gemini → Claude).",
+    },
+    {
+      id: "BUDGET",
+      label: "Budget Spike",
+      desc: "Guardrail activates to halt task run when token threshold exceeded.",
+    },
+    {
+      id: "QUALITY",
+      label: "Low Quality Output",
+      desc: "Evaluator rejects run (Score < 7.5) and triggers retry.",
+    },
+  ];
 
   const handleNodeHover = (nodeData: typeof hoveredNodeInfo) => {
-    setHoveredNodeInfo(nodeData)
-  }
+    setHoveredNodeInfo(nodeData);
+  };
 
   return (
-    <section id="loopos-blueprint" aria-labelledby="loopos-blueprint-title" className="w-full max-w-7xl mx-auto px-6 py-16 md:py-24 border-t border-border/50 scroll-mt-[100px]">
+    <section
+      id="loopos-blueprint"
+      aria-labelledby="loopos-blueprint-title"
+      className="w-full max-w-7xl mx-auto px-6 py-16 md:py-24 border-t border-border/50 scroll-mt-[100px]"
+    >
       {/* Header */}
       <div className="flex flex-col space-y-3 mb-10">
         <span className="font-mono text-xs font-bold text-accent tracking-widest uppercase">
           SYSTEM BLUEPRINT
         </span>
-        <h2 id="loopos-blueprint-title" className="text-2xl md:text-3xl font-extrabold text-text tracking-tight">
+        <h2
+          id="loopos-blueprint-title"
+          className="text-2xl md:text-3xl font-extrabold text-text tracking-tight"
+        >
           LoopOS Interactive Architecture Blueprint
         </h2>
         <p className="text-sm text-text-2 max-w-2xl font-sans leading-relaxed">
-          Rotate, zoom, and inspect this conceptual architecture sketch. Nodes, scenarios, and displayed activity are illustrative; the overview above links to implementation evidence and current limitations.
+          Rotate, zoom, and inspect this conceptual architecture sketch. Nodes,
+          scenarios, and displayed activity are illustrative; the overview above
+          links to implementation evidence and current limitations.
         </p>
       </div>
 
@@ -75,7 +104,8 @@ export function SystemBlueprint() {
           />
           {/* Instructions */}
           <div className="absolute bottom-4 left-4 pointer-events-none font-mono text-[9px] text-text-3 bg-bg/80 backdrop-blur px-2.5 py-1 rounded border border-border/50">
-            [Left-Click + Drag to Rotate · Right-Click + Drag to Pan · Scroll to Zoom · Hover Nodes to Inspect]
+            [Left-Click + Drag to Rotate · Right-Click + Drag to Pan · Scroll to
+            Zoom · Hover Nodes to Inspect]
           </div>
         </div>
 
@@ -94,19 +124,33 @@ export function SystemBlueprint() {
             {hoveredNodeInfo ? (
               <div className="space-y-4">
                 <div>
-                  <span className="text-text-3 text-[10px] font-bold">NODE</span>
-                  <div className="text-text font-bold text-sm tracking-wide mt-0.5">{hoveredNodeInfo.name}</div>
+                  <span className="text-text-3 text-[10px] font-bold">
+                    NODE
+                  </span>
+                  <div className="text-text font-bold text-sm tracking-wide mt-0.5">
+                    {hoveredNodeInfo.name}
+                  </div>
                 </div>
                 <div>
-                  <span className="text-text-3 text-[10px] font-bold">ROLE</span>
-                  <div className="text-text-2 mt-0.5 leading-relaxed">{hoveredNodeInfo.role}</div>
+                  <span className="text-text-3 text-[10px] font-bold">
+                    ROLE
+                  </span>
+                  <div className="text-text-2 mt-0.5 leading-relaxed">
+                    {hoveredNodeInfo.role}
+                  </div>
                 </div>
                 <div>
-                  <span className="text-text-3 text-[10px] font-bold">INFRA STACK</span>
-                  <div className="text-text-mono mt-0.5">{hoveredNodeInfo.tech}</div>
+                  <span className="text-text-3 text-[10px] font-bold">
+                    INFRA STACK
+                  </span>
+                  <div className="text-text-mono mt-0.5">
+                    {hoveredNodeInfo.tech}
+                  </div>
                 </div>
                 <div>
-                  <span className="text-text-3 text-[10px] font-bold">ENGINEERING DECISION</span>
+                  <span className="text-text-3 text-[10px] font-bold">
+                    ENGINEERING DECISION
+                  </span>
                   <div className="text-success mt-1 border-l-2 border-success/30 pl-3 leading-relaxed text-[11px]">
                     {hoveredNodeInfo.decision}
                   </div>
@@ -114,7 +158,8 @@ export function SystemBlueprint() {
               </div>
             ) : (
               <div className="flex flex-col items-center justify-center text-center h-[260px] text-text-3 italic p-4">
-                Hover over a node to inspect its role in this illustrative architecture.
+                Hover over a node to inspect its role in this illustrative
+                architecture.
               </div>
             )}
           </div>
@@ -125,5 +170,5 @@ export function SystemBlueprint() {
         </div>
       </div>
     </section>
-  )
+  );
 }

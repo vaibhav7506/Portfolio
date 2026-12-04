@@ -1,16 +1,19 @@
-"use client"
+"use client";
 
-import Link from "next/link"
-import { Project } from "@/lib/projects"
-import { ProjectStatusBadge } from "./ProjectStatusBadge"
+import Link from "next/link";
+import { Project } from "@/lib/projects";
+import { ProjectStatusBadge } from "./ProjectStatusBadge";
 
 interface ProjectCardProps {
-  project: Project
+  project: Project;
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <div data-project={project.slug} className="group relative flex flex-col justify-between p-6 border border-border bg-surface rounded-lg hover:border-accent/40 transition-all duration-250 ease-out hover:shadow-2xl">
+    <div
+      data-project={project.slug}
+      className="group relative flex flex-col justify-between p-6 border border-border bg-surface rounded-lg hover:border-accent/40 transition-all duration-250 ease-out hover:shadow-2xl"
+    >
       {/* Decorative Top Glow */}
       <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-250" />
 
@@ -38,8 +41,12 @@ export function ProjectCard({ project }: ProjectCardProps) {
         <div className="grid grid-cols-2 gap-3 py-3 my-4 border-y border-border/50 font-mono text-[10px]">
           {project.metrics.slice(0, 2).map((metric, i) => (
             <div key={i} className="flex flex-col">
-              <span className="text-text-3 font-semibold uppercase">{metric.label}</span>
-              <span className="text-text-2 mt-0.5 truncate">{metric.value}</span>
+              <span className="text-text-3 font-semibold uppercase">
+                {metric.label}
+              </span>
+              <span className="text-text-2 mt-0.5 truncate">
+                {metric.value}
+              </span>
             </div>
           ))}
         </div>
@@ -63,7 +70,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
           href={`/work/${project.slug}`}
           className="text-accent hover:text-accent/80 transition-colors duration-150 flex items-center gap-1"
         >
-          READ CASE STUDY <span className="transform group-hover:translate-x-0.5 transition-transform">→</span>
+          READ CASE STUDY{" "}
+          <span className="transform group-hover:translate-x-0.5 transition-transform">
+            →
+          </span>
         </Link>
         <div className="flex gap-4">
           {project.links.live && (
@@ -87,5 +97,5 @@ export function ProjectCard({ project }: ProjectCardProps) {
         </div>
       </div>
     </div>
-  )
+  );
 }

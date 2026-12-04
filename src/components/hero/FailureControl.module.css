@@ -2,10 +2,14 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border-color: rgba(239, 68, 68, .24);
+  border-color: rgba(239, 68, 68, 0.24);
   color: var(--text-2);
-  background: rgba(239, 68, 68, .025);
-  transition: color 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease;
+  background: rgba(239, 68, 68, 0.025);
+  transition:
+    color 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .button::before {
@@ -14,8 +18,10 @@
   inset: 7px;
   border-inline: 2px solid var(--error);
   opacity: 0;
-  transform: scaleY(.35);
-  transition: transform 180ms ease, opacity 180ms ease;
+  transform: scaleY(0.35);
+  transition:
+    transform 180ms ease,
+    opacity 180ms ease;
   pointer-events: none;
 }
 
@@ -24,16 +30,20 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: repeating-linear-gradient(135deg, transparent 0 7px, rgba(239, 68, 68, .035) 7px 8px);
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 7px,
+    rgba(239, 68, 68, 0.035) 7px 8px
+  );
   opacity: 0;
   transition: opacity 180ms ease;
   pointer-events: none;
 }
 
 .button[data-failure="true"] {
-  border-color: rgba(239, 68, 68, .65);
+  border-color: rgba(239, 68, 68, 0.65);
   color: #ff8c8c;
-  background: rgba(239, 68, 68, .1);
+  background: rgba(239, 68, 68, 0.1);
 }
 
 .button:focus-visible {
@@ -45,21 +55,33 @@
   transform: scaleY(1);
 }
 
-.button:focus-visible::after { opacity: 1; }
+.button:focus-visible::after {
+  opacity: 1;
+}
 
 @media (hover: hover) and (pointer: fine) {
   .button:hover {
     border-color: var(--error);
     color: #ff8c8c;
-    background: rgba(239, 68, 68, .12);
-    box-shadow: inset 0 0 18px rgba(239, 68, 68, .08), 0 0 14px rgba(239, 68, 68, .1);
+    background: rgba(239, 68, 68, 0.12);
+    box-shadow:
+      inset 0 0 18px rgba(239, 68, 68, 0.08),
+      0 0 14px rgba(239, 68, 68, 0.1);
   }
 
-  .button:hover::before { opacity: 1; transform: scaleY(1); }
-  .button:hover::after { opacity: 1; }
+  .button:hover::before {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  .button:hover::after {
+    opacity: 1;
+  }
 }
 
-.label { position: relative; z-index: 1; }
+.label {
+  position: relative;
+  z-index: 1;
+}
 
 .fault {
   position: absolute;
@@ -71,8 +93,15 @@
   pointer-events: none;
 }
 
-.fault svg { width: 100%; height: 100%; }
+.fault svg {
+  width: 100%;
+  height: 100%;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .button, .button::before, .button::after { transition: none; }
+  .button,
+  .button::before,
+  .button::after {
+    transition: none;
+  }
 }

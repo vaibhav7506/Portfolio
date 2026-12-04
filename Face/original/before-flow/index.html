@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0A0D12" />
+    <meta
+      name="description"
+      content="An interactive portrait assembled from thousands of living particles."
+    />
+    <link rel="icon" href="data:," />
+    <title>Vaibhav — Living portrait</title>
+    <link rel="stylesheet" href="style.css?v=portfolio-2" />
+  </head>
+  <body>
+    <main>
+      <canvas
+        id="scene"
+        aria-label="Interactive particle portrait of Vaibhav. Move the pointer to scatter particles; they return to the portrait."
+      ></canvas>
+
+      <header>
+        <a class="brand" href="./">
+          VAIBHAV<span> / LIVING MATTER / 002</span>
+        </a>
+        <div class="live">
+          <i></i> INTERACTIVE PORTRAIT
+        </div>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">FORM / MOTION / IDENTITY</p>
+        <h1>Made of<br /><em>motion.</em></h1>
+        <p class="description">
+          Move through the portrait.<br />
+          Watch it find itself again.
+        </p>
+      </section>
+
+      <div class="status" id="status" role="status">ASSEMBLING PORTRAIT</div>
+
+      <div class="stage">
+        <div class="ring ring-one"></div>
+        <div class="ring ring-two"></div>
+        <div class="ring ring-three"></div>
+        <span>01 — VAIBHAV</span>
+      </div>
+
+      <aside class="side-label">A PORTRAIT IN CONSTANT MOTION</aside>
+
+      <footer>
+        <div class="hint">
+          <span class="cross">+</span>
+          <span>
+            MOVE TO INTERACT<br />
+            <small>DRAG TO TILT · CLICK TO DISPERSE</small>
+          </span>
+        </div>
+
+        <nav aria-label="Portrait controls">
+          <button class="selected" data-mode="0" aria-pressed="true">Portrait</button>
+          <button data-mode="1" aria-pressed="false">Orbit</button>
+          <button data-mode="2" aria-pressed="false">Sphere</button>
+          <button id="reform" aria-label="Disperse and reform portrait">
+            ↻ <span>Reform</span>
+          </button>
+        </nav>
+
+        <button id="palette" aria-pressed="false">
+          COLOR <span>ON</span>
+        </button>
+      </footer>
+
+      <div class="note">PHOTO-BASED DEPTH PORTRAIT <span>·</span> WEBGL</div>
+    </main>
+
+    <script src="app.js?v=cursor-6"></script>
+  </body>
+</html>

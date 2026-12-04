@@ -1,47 +1,53 @@
 /* src/app/layout.tsx — FULL REPLACEMENT */
-import type { Metadata } from 'next'
-import { Inter, JetBrains_Mono } from 'next/font/google'
-import './globals.css'
-import { NoiseOverlay } from '@/components/ui/NoiseOverlay'
-import { Navbar } from '@/components/ui/Navbar'
-import { CommandPalette } from '@/components/ui/CommandPalette'
-import { DebugOverlay } from '@/components/ui/DebugOverlay'
-import { ScrollProgress } from '@/components/ui/ScrollProgress'
-import { ChatWidget } from '@/components/ui/ChatWidget'
+import type { Metadata } from "next";
+import { Inter, JetBrains_Mono } from "next/font/google";
+import "./globals.css";
+import { NoiseOverlay } from "@/components/ui/NoiseOverlay";
+import { Navbar } from "@/components/ui/Navbar";
+import { CommandPalette } from "@/components/ui/CommandPalette";
+import { DebugOverlay } from "@/components/ui/DebugOverlay";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
+import { ChatWidget } from "@/components/ui/ChatWidget";
 const fontSans = Inter({
-  subsets: ['latin'],
-  variable: '--font-sans',
-  display: 'swap',
-})
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
 
 const fontMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
-  display: 'swap',
-})
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://vaibhav7506portfolio.vercel.app'),
-  title: 'Vaibhav Sharma | AI Agent Infrastructure & Full-Stack Systems Engineer',
-  description: 'Vaibhav Sharma — CS engineer (MMMUT 2026). Built RunbookOS, CodeShift AI, and LoopOS. Human-governed incident response, developer tools, and observable AI systems.',
+  metadataBase: new URL("https://vaibhav7506portfolio.vercel.app"),
+  title:
+    "Vaibhav Sharma | AI Agent Infrastructure & Full-Stack Systems Engineer",
+  description:
+    "Vaibhav Sharma — CS engineer (MMMUT 2026). Built RunbookOS, CodeShift AI, and LoopOS. Human-governed incident response, developer tools, and observable AI systems.",
   openGraph: {
-    title: 'Vaibhav Sharma | AI Systems Engineer',
-    description: 'Human-governed incident response, review-first code migration, and observable AI loops.',
-    images: [{ url: '/api/og', width: 1200, height: 630 }],
-    type: 'website',
+    title: "Vaibhav Sharma | AI Systems Engineer",
+    description:
+      "Human-governed incident response, review-first code migration, and observable AI loops.",
+    images: [{ url: "/api/og", width: 1200, height: 630 }],
+    type: "website",
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'Vaibhav Sharma | AI Systems Engineer',
-    images: ['/api/og'],
+    card: "summary_large_image",
+    title: "Vaibhav Sharma | AI Systems Engineer",
+    images: ["/api/og"],
   },
-}
+};
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${fontSans.variable} ${fontMono.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      className={`${fontSans.variable} ${fontMono.variable} h-full antialiased`}
+    >
       <head>
         <link
           rel="icon"
@@ -62,14 +68,11 @@ export default function RootLayout({
         <DebugOverlay />
 
         {/* id="main-content" is the skip-link target */}
-        <main
-          id="main-content"
-          className="flex-grow pt-[82px] relative z-10"
-        >
+        <main id="main-content" className="flex-grow pt-[82px] relative z-10">
           {children}
-           <ChatWidget /> 
+          <ChatWidget />
         </main>
       </body>
     </html>
-  )
+  );
 }
