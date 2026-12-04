@@ -7,14 +7,17 @@
   /* Enlarge the hover area without changing the original spacing. */
   padding-block: 10px;
   color: var(--text-2);
-  transition: color 180ms ease, text-shadow 180ms ease;
+  transition:
+    color 180ms ease,
+    text-shadow 180ms ease;
 }
 
 .link:focus-visible {
   color: var(--accent);
-  text-shadow: 0 0 16px rgba(77, 163, 255, .35);
+  text-shadow: 0 0 16px rgba(77, 163, 255, 0.35);
 }
-.link[aria-busy="true"], .mobileLink[aria-busy="true"] {
+.link[aria-busy="true"],
+.mobileLink[aria-busy="true"] {
   color: var(--accent);
   background: #4da3ff0c;
 }
@@ -22,7 +25,7 @@
 @media (hover: hover) and (pointer: fine) {
   .link:hover {
     color: var(--accent);
-    text-shadow: 0 0 16px rgba(77, 163, 255, .35);
+    text-shadow: 0 0 16px rgba(77, 163, 255, 0.35);
   }
 }
 
@@ -31,13 +34,18 @@
   top: 0;
   bottom: 0;
   margin-inline: -10px;
-  border: 1px solid rgba(77, 163, 255, .65);
+  border: 1px solid rgba(77, 163, 255, 0.65);
   border-radius: 4px;
-  background: rgba(77, 163, 255, .06);
-  box-shadow: 0 0 12px rgba(77, 163, 255, .12), inset 0 0 10px rgba(77, 163, 255, .04);
+  background: rgba(77, 163, 255, 0.06);
+  box-shadow:
+    0 0 12px rgba(77, 163, 255, 0.12),
+    inset 0 0 10px rgba(77, 163, 255, 0.04);
   opacity: 0;
   pointer-events: none;
-  transition: left 320ms var(--ease-out), right 320ms var(--ease-out), opacity 160ms ease;
+  transition:
+    left 320ms var(--ease-out),
+    right 320ms var(--ease-out),
+    opacity 160ms ease;
 }
 
 .indicator::after {
@@ -49,7 +57,7 @@
   height: 2px;
   border-radius: 2px;
   background: var(--accent);
-  box-shadow: 0 0 10px rgba(77, 163, 255, .5);
+  box-shadow: 0 0 10px rgba(77, 163, 255, 0.5);
 }
 
 .indicator[data-direction="right"] {
@@ -71,15 +79,19 @@
   min-height: 44px;
   padding-inline: 10px;
   color: var(--text-2);
-  font: 600 11px var(--font-mono), monospace;
+  font:
+    600 11px var(--font-mono),
+    monospace;
   cursor: pointer;
 }
 
-.menuToggle:hover, .menuToggle[aria-expanded="true"] {
+.menuToggle:hover,
+.menuToggle[aria-expanded="true"] {
   color: var(--accent);
 }
 
-.menuToggle:focus-visible, .mobileMenu a:focus-visible {
+.menuToggle:focus-visible,
+.mobileMenu a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
@@ -109,11 +121,17 @@
   border: 1px solid transparent;
   border-radius: 5px;
   color: var(--text-2);
-  font: 600 13px var(--font-mono), monospace;
-  transition: color 150ms, border-color 150ms, background-color 150ms;
+  font:
+    600 13px var(--font-mono),
+    monospace;
+  transition:
+    color 150ms,
+    border-color 150ms,
+    background-color 150ms;
 }
 
-.mobileLink:hover, .mobileLink:focus-visible {
+.mobileLink:hover,
+.mobileLink:focus-visible {
   border-color: #4da3ff50;
   background: #4da3ff0c;
   color: var(--accent);
@@ -128,7 +146,9 @@
   margin-top: 12px;
   border-top: 1px solid var(--border);
   color: var(--text-3);
-  font: 11px var(--font-mono), monospace;
+  font:
+    11px var(--font-mono),
+    monospace;
 }
 
 .mobileSecondary > a {
@@ -142,13 +162,23 @@
 }
 
 @keyframes menuEnter {
-  from { opacity: 0; transform: translateY(-4px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .link, .indicator, .mobileLink {
+  .link,
+  .indicator,
+  .mobileLink {
     transition: none;
   }
-  .mobileMenu { animation: none; }
+  .mobileMenu {
+    animation: none;
+  }
 }

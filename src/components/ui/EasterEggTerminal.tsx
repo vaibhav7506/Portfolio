@@ -1,7 +1,8 @@
-"use client"
+"use client";
 
-import { useEffect, useRef, useState } from "react"
-import { projects, projectStatusLabels } from "@/lib/projects"
+import { useEffect, useRef, useState } from "react";
+import { projects, projectStatusLabels } from "@/lib/projects";
+import { GMAIL_COMPOSE_URL } from "@/lib/contactLinks";
 
 const RESPONSES: Record<string, string[]> = {
   "sudo hire vaibhav": [
@@ -14,7 +15,7 @@ const RESPONSES: Record<string, string[]> = {
     "To arrange an interview, send a few time options:",
     "→ vs7977722@gmail.com",
   ],
-  "help": [
+  help: [
     "$ help",
     "Available commands:",
     "  sudo hire vaibhav   — The obvious one",
@@ -31,7 +32,10 @@ const RESPONSES: Record<string, string[]> = {
   ],
   "ls projects": [
     "$ ls projects/",
-    ...projects.map((project) => `${project.title.padEnd(22)} ${projectStatusLabels[project.status]}`),
+    ...projects.map(
+      (project) =>
+        `${project.title.padEnd(22)} ${projectStatusLabels[project.status]}`,
+    ),
     "",
     `${projects.length} projects — source and case studies available`,
   ],
@@ -53,7 +57,7 @@ const RESPONSES: Record<string, string[]> = {
     "",
     "→ Contact: vs7977722@gmail.com",
   ],
-  "stack": [
+  stack: [
     "$ cat stack.config",
     "",
     "PROJECT STACK",
@@ -69,7 +73,7 @@ const RESPONSES: Record<string, string[]> = {
     "─────────────────────────────────",
     "→ See case studies for implementation details and limits",
   ],
-  "salary": [
+  salary: [
     "$ calculating market_rate --honest",
     "",
     "Compensation depends on the role and scope.",
@@ -80,7 +84,7 @@ const RESPONSES: Record<string, string[]> = {
     "→ vs7977722@gmail.com",
     "→ Response time: < 24 hours",
   ],
-  "diagnose": [
+  diagnose: [
     "$ diagnose --full",
     "",
     "Portfolio evidence index",
@@ -107,7 +111,7 @@ const RESPONSES: Record<string, string[]> = {
     "",
     "Opening email...",
   ],
-  "achievements": [
+  achievements: [
     "$ cat achievements.log",
     "",
     "ACHIEVEMENTS UNLOCKED",
@@ -123,7 +127,7 @@ const RESPONSES: Record<string, string[]> = {
     "",
     "Hidden achievement: try 'secret'",
   ],
-  "secret": [
+  secret: [
     "$ ./secret.sh",
     "",
     "Decrypting...",
@@ -140,7 +144,7 @@ const RESPONSES: Record<string, string[]> = {
     "→ vs7977722@gmail.com",
     "→ Let's build something.",
   ],
-  "whoami": [
+  whoami: [
     "$ whoami",
     "vaibhav",
     "",
@@ -151,69 +155,78 @@ const RESPONSES: Record<string, string[]> = {
     "Previously: GitBlamed, SentientWallet, AutomationPlatform",
     "Always: Thinking in systems",
   ],
-  "ls": [
+  ls: [
     "$ ls",
     "projects/   resume/   contact/   system/   secrets/",
     "",
     "Try: ls projects",
   ],
-  "cat": [
-    "$ cat",
-    "Usage: cat <filename>",
-    "Example: cat about.txt",
-  ],
-  "clear": [],
-}
+  cat: ["$ cat", "Usage: cat <filename>", "Example: cat about.txt"],
+  clear: [],
+};
 
-const EASTER_EGG_TRIGGER = ["sudo", "ls", "cat", "ping", "help"]
+const EASTER_EGG_TRIGGER = ["sudo", "ls", "cat", "ping", "help"];
 
-const OPEN_EMAIL_COMMANDS = ["sudo hire vaibhav", "interview vaibhav", "salary"]
+const OPEN_EMAIL_COMMANDS = [
+  "sudo hire vaibhav",
+  "interview vaibhav",
+  "salary",
+];
 
 export function EasterEggTerminal() {
-  const [open, setOpen] = useState(false)
-  const [input, setInput] = useState("")
-  const [lines, setLines] = useState<{ text: string; type: "input" | "output" | "success" | "error" }[]>([
-    { text: "VAIBHAV OS v1.0.0 — Portfolio shortcuts. Type 'help' for commands.", type: "output" },
+  const [open, setOpen] = useState(false);
+  const [input, setInput] = useState("");
+  const [lines, setLines] = useState<
+    { text: string; type: "input" | "output" | "success" | "error" }[]
+  >([
+    {
+      text: "VAIBHAV OS v1.0.0 — Portfolio shortcuts. Type 'help' for commands.",
+      type: "output",
+    },
     { text: "Hint: try  sudo hire vaibhav", type: "output" },
-  ])
-  const [history, setHistory] = useState<string[]>([])
-  const [historyIdx, setHistoryIdx] = useState(-1)
-  const bottomRef = useRef<HTMLDivElement>(null)
-  const inputRef = useRef<HTMLInputElement>(null)
-  const typingRef = useRef<NodeJS.Timeout[]>([])
-  const bufferRef = useRef("")
+  ]);
+  const [history, setHistory] = useState<string[]>([]);
+  const [historyIdx, setHistoryIdx] = useState(-1);
+  const bottomRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const typingRef = useRef<NodeJS.Timeout[]>([]);
+  const bufferRef = useRef("");
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement).tagName
-      if (tag === "INPUT" || tag === "TEXTAREA") return
+      const tag = (e.target as HTMLElement).tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
 
       if (e.key === "`" && (e.metaKey || e.ctrlKey)) {
-        setOpen((p) => !p)
-        return
+        setOpen((p) => !p);
+        return;
       }
 
-      bufferRef.current = (bufferRef.current + e.key).slice(-20)
+      bufferRef.current = (bufferRef.current + e.key).slice(-20);
       if (EASTER_EGG_TRIGGER.some((t) => bufferRef.current.includes(t))) {
-        setOpen(true)
-        bufferRef.current = ""
+        setOpen(true);
+        bufferRef.current = "";
       }
-    }
-    window.addEventListener("keydown", onKey)
-    return () => window.removeEventListener("keydown", onKey)
-  }, [])
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   useEffect(() => {
-    if (open) setTimeout(() => inputRef.current?.focus(), 80)
-  }, [open])
+    if (open) setTimeout(() => inputRef.current?.focus(), 80);
+  }, [open]);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" })
-  }, [lines])
+    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [lines]);
 
-  const typeLines = (outputLines: string[], isSuccess: boolean, triggerEmail?: boolean) => {
-    typingRef.current.forEach(clearTimeout)
-    typingRef.current = []
+  const typeLines = (
+    outputLines: string[],
+    isSuccess: boolean,
+    triggerEmail?: boolean,
+  ) => {
+    typingRef.current.forEach(clearTimeout);
+    typingRef.current = [];
 
     outputLines.forEach((line, i) => {
       const t = setTimeout(() => {
@@ -221,80 +234,96 @@ export function EasterEggTerminal() {
           ...prev,
           {
             text: line,
-            type: isSuccess && (
-              line.includes("GRANTED") ||
-              line.includes("scheduled") ||
-              line.includes("STRONG") ||
-              line.includes("ONLINE") ||
-              line.includes("★") ||
-              line.includes("✓")
-            )
-              ? "success"
-              : line.startsWith("→")
-              ? "success"
-              : "output",
+            type:
+              isSuccess &&
+              (line.includes("GRANTED") ||
+                line.includes("scheduled") ||
+                line.includes("STRONG") ||
+                line.includes("ONLINE") ||
+                line.includes("★") ||
+                line.includes("✓"))
+                ? "success"
+                : line.startsWith("→")
+                  ? "success"
+                  : "output",
           },
-        ])
-      }, i * 80)
-      typingRef.current.push(t)
-    })
+        ]);
+      }, i * 80);
+      typingRef.current.push(t);
+    });
 
     // Open Gmail after typing completes for relevant commands
     if (triggerEmail) {
-      const totalDelay = outputLines.length * 80 + 400
+      const totalDelay = outputLines.length * 80 + 400;
       const t = setTimeout(() => {
-        const a = document.createElement("a")
-        a.href = "https://mail.google.com/mail/?view=cm&to=vs7977722@gmail.com&subject=Opportunity%20via%20Portfolio&body=Hi%20Vaibhav%2C"
-        a.target = "_blank"
-        a.rel = "noopener noreferrer"
-        a.click()
-      }, totalDelay)
-      typingRef.current.push(t)
+        const a = document.createElement("a");
+        a.href = GMAIL_COMPOSE_URL;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.click();
+      }, totalDelay);
+      typingRef.current.push(t);
     }
-  }
+  };
 
   const handleSubmit = () => {
-    const cmd = input.trim().toLowerCase()
-    if (!cmd) return
+    const cmd = input.trim().toLowerCase();
+    if (!cmd) return;
 
-    setHistory((h) => [cmd, ...h])
-    setHistoryIdx(-1)
-    setLines((prev) => [...prev, { text: `$ ${cmd}`, type: "input" }])
-    setInput("")
+    setHistory((h) => [cmd, ...h]);
+    setHistoryIdx(-1);
+    setLines((prev) => [...prev, { text: `$ ${cmd}`, type: "input" }]);
+    setInput("");
 
     if (cmd === "clear") {
-      setTimeout(() => setLines([{ text: "Terminal cleared.", type: "output" }]), 100)
-      return
+      setTimeout(
+        () => setLines([{ text: "Terminal cleared.", type: "output" }]),
+        100,
+      );
+      return;
     }
 
-    const response = RESPONSES[cmd]
-    const triggerEmail = OPEN_EMAIL_COMMANDS.includes(cmd)
+    const response = RESPONSES[cmd];
+    const triggerEmail = OPEN_EMAIL_COMMANDS.includes(cmd);
 
     if (response) {
-      typeLines(response.slice(1), ["sudo hire vaibhav", "diagnose", "achievements", "ping vaibhav", "interview vaibhav"].includes(cmd), triggerEmail)
+      typeLines(
+        response.slice(1),
+        [
+          "sudo hire vaibhav",
+          "diagnose",
+          "achievements",
+          "ping vaibhav",
+          "interview vaibhav",
+        ].includes(cmd),
+        triggerEmail,
+      );
     } else {
-      typeLines([`Command not found: ${cmd}`, "Type 'help' for available commands."], false)
+      typeLines(
+        [`Command not found: ${cmd}`, "Type 'help' for available commands."],
+        false,
+      );
     }
-  }
+  };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") handleSubmit()
+    if (e.key === "Enter") handleSubmit();
     if (e.key === "ArrowUp") {
-      e.preventDefault()
-      const idx = Math.min(historyIdx + 1, history.length - 1)
-      setHistoryIdx(idx)
-      setInput(history[idx] ?? "")
+      e.preventDefault();
+      const idx = Math.min(historyIdx + 1, history.length - 1);
+      setHistoryIdx(idx);
+      setInput(history[idx] ?? "");
     }
     if (e.key === "ArrowDown") {
-      e.preventDefault()
-      const idx = Math.max(historyIdx - 1, -1)
-      setHistoryIdx(idx)
-      setInput(idx === -1 ? "" : history[idx])
+      e.preventDefault();
+      const idx = Math.max(historyIdx - 1, -1);
+      setHistoryIdx(idx);
+      setInput(idx === -1 ? "" : history[idx]);
     }
-    if (e.key === "Escape") setOpen(false)
-  }
+    if (e.key === "Escape") setOpen(false);
+  };
 
-  if (!open) return null
+  if (!open) return null;
 
   return (
     <div
@@ -308,7 +337,9 @@ export function EasterEggTerminal() {
           <div className="w-2.5 h-2.5 rounded-full bg-warning/80" />
           <div className="w-2.5 h-2.5 rounded-full bg-success/80" />
         </div>
-        <span className="text-text-3 text-[9px] font-bold tracking-wider">VAIBHAV_OS — bash</span>
+        <span className="text-text-3 text-[9px] font-bold tracking-wider">
+          VAIBHAV_OS — bash
+        </span>
         <button
           onClick={() => setOpen(false)}
           className="text-text-3 hover:text-text text-[10px] cursor-pointer"
@@ -318,7 +349,10 @@ export function EasterEggTerminal() {
       </div>
 
       {/* Output */}
-      <div className="px-4 py-3 overflow-y-auto space-y-1" style={{ maxHeight: "240px" }}>
+      <div
+        className="px-4 py-3 overflow-y-auto space-y-1"
+        style={{ maxHeight: "240px" }}
+      >
         {lines.map((line, i) => (
           <div
             key={i}
@@ -326,13 +360,24 @@ export function EasterEggTerminal() {
               line.type === "input"
                 ? "text-text-mono"
                 : line.type === "success"
-                ? "text-success font-bold"
-                : line.type === "error"
-                ? "text-error"
-                : "text-text-2"
+                  ? "text-success font-bold"
+                  : line.type === "error"
+                    ? "text-error"
+                    : "text-text-2"
             }
           >
-            {line.text || <>&nbsp;</>}
+            {line.text.includes("vs7977722@gmail.com") ? (
+              <a
+                href={GMAIL_COMPOSE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-accent cursor-pointer"
+              >
+                {line.text}
+              </a>
+            ) : (
+              line.text || <>&nbsp;</>
+            )}
           </div>
         ))}
         <div ref={bottomRef} />
@@ -354,5 +399,5 @@ export function EasterEggTerminal() {
         <span className="w-1.5 h-4 bg-accent animate-pulse" />
       </div>
     </div>
-  )
+  );
 }
