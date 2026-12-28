@@ -11,6 +11,10 @@ import { LLMGuardSection } from "@/components/sections/LLMGuardSection";
 import { ProjectWalkthrough } from "@/components/sections/ProjectWalkthrough";
 import { projectWalkthroughs } from "@/components/sections/projectWalkthroughs";
 import { CaseStudySummary } from "@/components/projects/CaseStudySummary";
+import {
+  CaseStudyContent,
+  type CaseStudyWriteup,
+} from "@/components/projects/CaseStudyContent";
 import { ProjectStatusBadge } from "@/components/projects/ProjectStatusBadge";
 import { caseStudyEvidence } from "@/lib/caseStudyEvidence";
 
@@ -60,20 +64,7 @@ export async function generateMetadata({
   };
 }
 
-const CASE_STUDY_CONTENT: Record<
-  string,
-  {
-    centralAngle: string;
-    problem: string;
-    decisions: {
-      title: string;
-      options: string;
-      chose: string;
-      tradeoff?: string;
-    }[];
-    rebuild: string;
-  }
-> = {
+const CASE_STUDY_CONTENT: Record<string, CaseStudyWriteup> = {
   runbookos: {
     centralAngle:
       "How do you use AI during an incident while keeping remediation under human control?",
@@ -616,143 +607,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
         <ProjectWalkthrough key={slug} data={projectWalkthroughs[slug]} />
       )}
 
-      {/* Main Content Area */}
-      <div
-        id="case-study"
-        className="max-w-4xl mx-auto px-6 mt-12 grid grid-cols-1 md:grid-cols-[1fr_260px] gap-12 scroll-mt-[100px]"
-      >
-        {/* Left Column: Core writeup */}
-        <div className="space-y-12">
-          {/* Problem section */}
-          <section className="space-y-4">
-            <h2 className="font-mono text-xs font-bold text-accent tracking-widest uppercase border-b border-border pb-2">
-              The Problem
-            </h2>
-            <p className="text-sm text-text-2 leading-relaxed font-sans whitespace-pre-line">
-              {study.problem}
-            </p>
-          </section>
-
-          {/* Decisions Section */}
-          <section className="space-y-8">
-            <h2 className="font-mono text-xs font-bold text-accent tracking-widest uppercase border-b border-border pb-2">
-              Key Engineering Decisions
-            </h2>
-            <div className="space-y-6">
-              {study.decisions.map((dec, i) => (
-                <div
-                  key={i}
-                  className="p-5 border border-border bg-surface rounded-lg space-y-3 shadow-sm"
-                >
-                  <h3 className="text-[13px] font-bold text-text font-mono uppercase tracking-wide">
-                    {dec.title}
-                  </h3>
-                  <div className="text-xs text-text-3 font-sans leading-relaxed">
-                    <span className="font-bold text-text-mono font-mono">
-                      [OPTIONS CONSIDERED]
-                    </span>{" "}
-                    {dec.options}
-                  </div>
-                  <div className="text-xs text-text-2 font-sans leading-relaxed">
-                    <span className="font-bold text-success font-mono">
-                      [DECISION]
-                    </span>{" "}
-                    {dec.chose}
-                  </div>
-                  {dec.tradeoff && (
-                    <div className="text-xs text-text-3 font-sans leading-relaxed border-t border-border/30 pt-2 mt-2">
-                      <span className="font-bold text-warning font-mono">
-                        [TRADEOFF]
-                      </span>{" "}
-                      {dec.tradeoff}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* Retrospective section */}
-          <section className="space-y-4">
-            <h2 className="font-mono text-xs font-bold text-accent tracking-widest uppercase border-b border-border pb-2">
-              Post-Mortem: What I&apos;d Rebuild
-            </h2>
-            <p className="text-sm text-text-2 leading-relaxed font-sans italic border-l-2 border-warning/30 pl-4">
-              {study.rebuild}
-            </p>
-          </section>
-        </div>
-
-        {/* Right Column: Spec sheet / Sidebar */}
-        <div className="space-y-8">
-          {/* Metadata Card */}
-          <div className="p-5 border border-border bg-surface rounded-lg space-y-4 font-mono text-[11px] shadow-panel">
-            <div className="border-b border-border/50 pb-2 mb-2">
-              <span className="text-[10px] text-text-3 font-bold uppercase tracking-wider">
-                IMPLEMENTATION DETAILS
-              </span>
-            </div>
-            {project.metrics.map((metric, i) => (
-              <div key={i} className="flex flex-col space-y-0.5">
-                <span className="text-text-3 font-semibold uppercase">
-                  {metric.label}
-                </span>
-                <span className="text-text-2 font-semibold">
-                  {metric.value}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          {/* Stack Card */}
-          <div className="p-5 border border-border bg-surface rounded-lg space-y-3 font-mono text-[11px] shadow-panel">
-            <div className="border-b border-border/50 pb-2 mb-2">
-              <span className="text-[10px] text-text-3 font-bold uppercase tracking-wider">
-                INFRA STACK
-              </span>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {project.techStack.map((tech) => (
-                <span
-                  key={tech}
-                  className="px-2 py-0.5 text-[9px] rounded bg-elevated border border-border/30 text-text-2"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Links Card */}
-          <div className="p-5 border border-border bg-surface rounded-lg space-y-3 font-mono text-[11px] shadow-panel">
-            <div className="border-b border-border/50 pb-2 mb-2">
-              <span className="text-[10px] text-text-3 font-bold uppercase tracking-wider">
-                SOURCE CODE
-              </span>
-            </div>
-            <div className="flex flex-col space-y-2 font-bold">
-              {project.links.live && (
-                <a
-                  href={project.links.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-accent hover:text-accent/80 transition-colors"
-                >
-                  OPEN LIVE DEMO ↗
-                </a>
-              )}
-              <a
-                href={project.links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-text hover:text-accent transition-colors"
-              >
-                GITHUB REPO ↗
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
+      <CaseStudyContent project={project} study={study} />
 
       {/* Scrollytelling deep-dive — LoopOS only */}
       {slug === "loopos" && (

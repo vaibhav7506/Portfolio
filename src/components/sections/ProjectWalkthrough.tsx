@@ -357,8 +357,13 @@ export function ProjectWalkthrough({ data }: { data: ProjectWalkthroughData }) {
           </div>
         </div>
         <div className={styles.footnote}>
-          <span>{data.boundary}</span>
-          <a href={data.repository} target="_blank" rel="noopener noreferrer">
+          <p className={styles.footnoteText}>{data.boundary}</p>
+          <a
+            href={data.repository}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.footnoteLink}
+          >
             View repository <ExternalLink size={12} />
           </a>
         </div>
