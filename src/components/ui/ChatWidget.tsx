@@ -138,7 +138,21 @@ export function ChatWidget() {
         }),
       });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setMessages((prev) => [
+          ...prev,
+          {
+            role: "assistant",
+            content:
+              res.status === 429
+                ? "Too many requests right now. Please wait a moment and try again."
+                : "The assistant is temporarily unavailable. Try again shortly or email vs7977722@gmail.com.",
+          },
+        ]);
+        return;
+      }
+
       setMessages((prev) => [
         ...prev,
         {
