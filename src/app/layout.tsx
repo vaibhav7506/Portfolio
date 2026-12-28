@@ -1,6 +1,7 @@
 /* src/app/layout.tsx — FULL REPLACEMENT */
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { NoiseOverlay } from "@/components/ui/NoiseOverlay";
 import { Navbar } from "@/components/ui/Navbar";
@@ -72,6 +73,7 @@ export default function RootLayout({
           {children}
           <ChatWidget />
         </main>
+        <Analytics />
       </body>
     </html>
   );
